@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="co.edu.poli.Parcial3.ProduccionCrudController">
+
+    <top>
+        <VBox spacing="6">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Label text="CRUD Producciones (Película / Serie)"
+                       style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+
+                <GridPane hgap="10" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                    </columnConstraints>
+
+                    <children>
+                        <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCodigo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Título:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTitulo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Fecha estreno:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtFechaEstreno" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Duración (min):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtDuracion" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Género (Película):" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtGenero" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="N° Temporadas (Serie):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtTemporadas" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                        <Label text="Código operación:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtCodigoOp" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    </children>
+                </GridPane>
+
+                <Label fx:id="lblEstado" textFill="#666666"/>
+            </children>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="230" style="-fx-background-color:#f7f7f7;">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <children>
+                <Label text="Opciones (8)" style="-fx-font-weight:bold;"/>
+                <Button text="1) Crear Película" onAction="#crearPelicula"/>
+                <Button text="2) Crear Serie" onAction="#crearSerie"/>
+                <Button text="3) Listar todas" onAction="#listarTodas"/>
+                <Button text="4) Listar película específica" onAction="#listarPeliculaEspecifica"/>
+                <Button text="5) Modificar serie" onAction="#modificarSerie"/>
+                <Button text="6) Eliminar película" onAction="#eliminarPelicula"/>
+                <Button text="7) Guardar en archivo" onAction="#guardar"/>
+                <Button text="8) Leer archivo" onAction="#cargar"/>
+                <Separator/>
+                <Button text="Volver al Menú" onAction="#backToMenu"/>
+                <Button text="Limpiar formulario" onAction="#limpiarFormulario"/>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <TableView fx:id="tabla" prefHeight="420">
+            <columns>
+                <TableColumn fx:id="colCodigo"   text="Código"          prefWidth="110"/>
+                <TableColumn fx:id="colTipo"     text="Tipo"            prefWidth="110"/>
+                <TableColumn fx:id="colTitulo"   text="Título"          prefWidth="160"/>
+                <TableColumn fx:id="colFecha"    text="Fecha"           prefWidth="120"/>
+                <TableColumn fx:id="colDuracion" text="Duración (min)"  prefWidth="120"/>
+                <TableColumn fx:id="colExtra"    text="Extra"           prefWidth="200"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
